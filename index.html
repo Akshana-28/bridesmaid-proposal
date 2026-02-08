@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Will You Be My Bridesmaid?</title>
+  <style>
+    :root{
+      --bg1:#fff3f7;
+      --bg2:#ffe9f2;
+      --ink:#2b1b22;
+      --pink:#ff4d8d;
+      --rose:#ff7aa8;
+      --card:#ffffffcc;
+      --shadow: 0 18px 60px rgba(0,0,0,.12);
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100vh;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial;
+      color:var(--ink);
+      background: radial-gradient(1200px 700px at 30% 20%, var(--bg2), transparent),
+                  radial-gradient(1000px 650px at 70% 10%, #ffe3ef, transparent),
+                  linear-gradient(180deg, var(--bg1), #ffffff);
+      overflow-x:hidden;
+    }
+
+    /* Floating hearts background */
+    .hearts{
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      z-index:0;
+      overflow:hidden;
+    }
+    .heart{
+      position:absolute;
+      width:14px;height:14px;
+      background: var(--pink);
+      transform: rotate(45deg);
+      opacity:.18;
+      animation: floatUp linear infinite;
+      filter: blur(.2px);
+    }
+    .heart:before,.heart:after{
+      content:"";
+      position:absolute;
+      width:14px;height:14px;
+      background: var(--pink);
+      border-radius:50%;
+    }
+    .heart:before{ left:-7px; top:0;}
+    .heart:after{ left:0; top:-7px;}
+
+    @keyframes floatUp{
+      from{ transform: translateY(110vh) rotate(45deg); }
+      to{ transform: translateY(-20vh) rotate(45deg); }
+    }
+
+    .wrap{
+      position:relative;
+      z-index:1;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 32px 18px 60px;
+    }
+
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      margin-bottom: 18px;
+    }
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:10px 14px;
+      border-radius:999px;
+      background:#ffffffaa;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 10px 25px rgba(0,0,0,.06);
+      font-weight:600;
+      letter-spacing:.2px;
+    }
+    .badge .dot{
+      width:10px;height:10px;border-radius:50%;
+      background: linear-gradient(180deg, var(--pink), var(--rose));
+      box-shadow: 0 0 0 6px rgba(255,77,141,.14);
+    }
+    .pill{
+      font-size:13px;
+      padding:10px 12px;
+      border-radius:999px;
+      background:#ffffffaa;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 10px 25px rgba(0,0,0,.06);
+      opacity:.95;
+    }
+
+    .card{
+      background: var(--card);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255,255,255,.55);
+      border-radius: 26px;
+      box-shadow: var(--shadow);
+      padding: 26px;
+    }
+
+    .hero{
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+    @media (max-width: 860px){
+      .hero{ grid-template-columns: 1fr; }
+    }
+
+    h1{
+      margin: 8px 0 10px;
+      font-size: clamp(32px, 4.4vw, 54px);
+      line-height: 1.02;
+      letter-spacing: -1px;
+    }
+    .spark{
+      background: linear-gradient(90deg, var(--pink), #ffb3cc);
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+    }
+    .sub{
+      margin:0 0 18px;
+      font-size: 16px;
+      line-height: 1.6;
+      opacity:.92;
+    }
+
+    .mini{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top:10px;
+    }
+    .chip{
+      padding:9px 12px;
+      border-radius: 999px;
+      background:#fff;
+      border:1px solid rgba(0,0,0,.06);
+      font-size: 13px;
+      box-shadow: 0 10px 20px rgba(0,0,0,.06);
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      user-select:none;
+    }
+    .chip b{ font-weight:700; }
+
+    .rightBox{
+      position:relative;
+      overflow:hidden;
+      border-radius: 22px;
+      background: linear-gradient(140deg, #fff, #ffe6f0);
+      border:1px solid rgba(0,0,0,.06);
+      padding: 18px;
+      min-height: 280px;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      gap: 12px;
+    }
+    .photo{
+      border-radius: 18px;
+      height: 175px;
+      background:
+        radial-gradient(140px 120px at 30% 35%, rgba(255,77,141,.35), transparent),
+        radial-gradient(160px 120px at 70% 45%, rgba(255,170,200,.55), transparent),
+        linear-gradient(135deg, #fff, #ffd6e6);
+      border: 1px dashed rgba(255,77,141,.35);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      padding: 12px;
+      color: rgba(43,27,34,.75);
+      font-weight: 600;
+    }
+    .photo small{ display:block; font-weight:500; opacity:.9; margin-top:6px; }
+
+    .question{
+      font-size: 18px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .btnRow{
+      display:flex;
+      gap:12px;
+      flex-wrap: wrap;
+      align-items:center;
+      margin-top: 8px;
+      position:relative;
+      min-height: 54px;
+    }
+    button{
+      border:0;
+      padding: 14px 18px;
+      border-radius: 16px;
+      font-weight: 800;
+      cursor:pointer;
+      transition: transform .12s ease, box-shadow .12s ease, opacity .12s ease;
+      user-select:none;
+    }
+    .yes{
+      background: linear-gradient(180deg, var(--pink), #ff2f78);
+      color:white;
+      box-shadow: 0 14px 30px rgba(255,77,141,.35);
+    }
+    .yes:hover{ transform: translateY(-1px); box-shadow: 0 18px 40px rgba(255,77,141,.42); }
+    .no{
+      background: #ffffff;
+      border: 1px solid rgba(0,0,0,.08);
+      color: #4a2f3a;
+      box-shadow: 0 12px 24px rgba(0,0,0,.08);
+      position:relative;
+    }
+    .no:hover{ transform: translateY(-1px); }
+
+    .note{
+      font-size: 13px;
+      opacity:.78;
+      margin: 6px 0 0;
+    }
+
+    .section{
+      margin-top: 18px;
+      display:grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 14px;
+    }
+    @media (max-width: 860px){
+      .section{ grid-template-columns: 1fr; }
+    }
+    .tile{
+      background:#ffffffb8;
+      border:1px solid rgba(255,255,255,.55);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: 0 14px 40px rgba(0,0,0,.08);
+      min-height: 120px;
+    }
+    .tile h3{
+      margin:0 0 8px;
+      font-size: 16px;
+    }
+    .tile p{
+      margin:0;
+      font-size: 14px;
+      line-height: 1.55;
+      opacity:.9;
+    }
+
+    /* Modal */
+    .modal{
+      position:fixed;
+      inset:0;
+      display:none;
+      place-items:center;
+      background: rgba(0,0,0,.28);
+      z-index: 5;
+      padding: 18px;
+    }
+    .modal.show{ display:grid; }
+    .modalCard{
+      width:min(720px, 100%);
+      background: #fff;
+      border-radius: 26px;
+      padding: 20px;
+      box-shadow: 0 30px 90px rgba(0,0,0,.25);
+      position:relative;
+      overflow:hidden;
+    }
+    .modalCard:before{
+      content:"";
+      position:absolute;
+      inset:-80px -80px auto auto;
+      width: 240px;
+      height: 240px;
+      background: radial-gradient(circle at 30% 30%, rgba(255,77,141,.35), transparent 60%);
+      transform: rotate(18deg);
+    }
+    .modalTop{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap:10px;
+    }
+    .modalTop h2{
+      margin:0;
+      font-size: 26px;
+    }
+    .close{
+      background:#fff;
+      border:1px solid rgba(0,0,0,.08);
+      width:42px;height:42px;
+      border-radius: 14px;
+      font-size: 18px;
+      font-weight: 900;
+      cursor:pointer;
+    }
+    .modalBody{
+      margin-top: 10px;
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 14px;
+      align-items: stretch;
+    }
+    @media (max-width: 860px){
+      .modalBody{ grid-template-columns: 1fr; }
+    }
+    .msg{
+      background: linear-gradient(180deg, #fff, #fff7fb);
+      border:1px solid rgba(0,0,0,.06);
+      border-radius: 20px;
+      padding: 16px;
+      line-height: 1.6;
+      font-size: 14px;
+    }
+    .gallery{
+      display:grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .imgPh{
+      height: 92px;
+      border-radius: 18px;
+      background:
+        radial-gradient(120px 80px at 30% 45%, rgba(255,77,141,.25), transparent),
+        radial-gradient(120px 80px at 70% 55%, rgba(255,170,200,.55), transparent),
+        linear-gradient(135deg, #fff, #ffe2ef);
+      border:1px dashed rgba(255,77,141,.3);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size: 12px;
+      opacity:.9;
+      text-align:center;
+      padding: 8px;
+    }
+
+    /* Confetti canvas */
+    #confetti{
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      z-index:6;
+    }
+
+    footer{
+      margin-top: 18px;
+      text-align:center;
+      font-size: 12px;
+      opacity:.65;
+    }
+  </style>
+</head>
+
+<body>
+  <canvas id="confetti"></canvas>
+  <div class="hearts" id="hearts"></div>
+
+  <div class="wrap">
+    <header>
+      <div class="badge"><span class="dot"></span> Bridesmaid Proposal</div>
+      <div class="pill" id="datePill">Made with love 💗</div>
+    </header>
+
+    <div class="card hero">
+      <div>
+        <h1>Hey <span class="spark" id="name">Bestie</span>…</h1>
+        <p class="sub" id="intro">
+          I’m planning one of the biggest days of my life, and I can’t imagine doing it without you by my side.
+          So I made you a tiny little website to ask you something important…
+        </p>
+
+        <div class="mini">
+          <div class="chip">💐 <b>Role:</b> Bridesmaid</div>
+          <div class="chip">🗓️ <b>Mission:</b> Hype me up</div>
+          <div class="chip">📸 <b>Bonus:</b> Cute pics & chaos</div>
+        </div>
+
+        <div class="btnRow" id="btnRow">
+          <button class="yes" id="yesBtn">YES, of course! 💖</button>
+          <button class="no" id="noBtn">No 😅</button>
+        </div>
+        <p class="note">P.S. Try clicking “No” if you dare.</p>
+      </div>
+
+      <div class="rightBox">
+        <div class="photo" id="photoBox">
+          Add your photos here later ✨
+          <small>(You can replace this box with a real image)</small>
+        </div>
+        <p class="question">Will you be my bridesmaid?</p>
+        <div class="mini">
+          <div class="chip">👗 Dresses</div>
+          <div class="chip">💄 Glam</div>
+          <div class="chip">🥂 Celebration</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="tile">
+        <h3>Why you?</h3>
+        <p id="whyText">Because you’ve been there through the laughs, the stress, and the “I can’t do this” moments — and you always make things feel lighter.</p>
+      </div>
+      <div class="tile">
+        <h3>Your official duties</h3>
+        <p>✅ Keep me calm<br/>✅ Tell me I look stunning<br/>✅ Dance with me like nobody’s watching</p>
+      </div>
+      <div class="tile">
+        <h3>What you get</h3>
+        <p>💖 A forever memory<br/>🥂 A day full of love<br/>📸 A million photos (sorry not sorry)</p>
+      </div>
+    </div>
+
+    <footer>
+      Tip: Edit the name & text inside the script at the bottom.
+    </footer>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal" id="modal">
+    <div class="modalCard">
+      <div class="modalTop">
+        <h2>EEEEEEK!! 🥹💖</h2>
+        <button class="close" id="closeBtn">×</button>
+      </div>
+
+      <div class="modalBody">
+        <div class="msg" id="modalMsg">
+          I’m SO happy you said yes!  
+          <br/><br/>
+          Now I’m officially assigning you: <b>Chief of Vibes</b>, <b>Emergency Pep Talk Provider</b>, and <b>Dance Floor Partner</b>.
+          <br/><br/>
+          I’ll message you soon with the details. Love you loads! 💐
+        </div>
+
+        <div>
+          <div class="gallery">
+            <div class="imgPh">Photo 1<br/>(replace me)</div>
+            <div class="imgPh">Photo 2<br/>(replace me)</div>
+            <div class="imgPh">Photo 3<br/>(replace me)</div>
+            <div class="imgPh">Photo 4<br/>(replace me)</div>
+          </div>
+          <p class="note" style="margin-top:10px;">
+            You can swap these placeholders with real images later.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ✅ EDIT THESE
+    const bridesmaidName = "Akshana"; // change to her name
+    const yourName = "Me";            // optional
+    const weddingHint = "the big day"; // optional: "June 14, 2026" etc.
+
+    // Apply text
+    document.getElementById("name").textContent = bridesmaidName;
+    document.getElementById("datePill").textContent = `For ${bridesmaidName} • ${weddingHint} 💗`;
+    document.getElementById("whyText").textContent =
+      `Because you’re my safe place, my laugh-until-I-cry person, and the one I trust when life gets real. I want you with me on ${weddingHint}.`;
+
+    // "No" button runs away
+    const noBtn = document.getElementById("noBtn");
+    const btnRow = document.getElementById("btnRow");
+
+    function moveNoButton() {
+      const rowRect = btnRow.getBoundingClientRect();
+      const btnRect = noBtn.getBoundingClientRect();
+
+      const maxX = Math.max(0, rowRect.width - btnRect.width);
+      const maxY = 160; // allow it to jump within a small area under buttons
+
+      const x = Math.random() * maxX;
+      const y = (Math.random() * maxY) - 20;
+
+      noBtn.style.position = "absolute";
+      noBtn.style.left = `${x}px`;
+      noBtn.style.top = `${y}px`;
+    }
+
+    noBtn.addEventListener("mouseenter", moveNoButton);
+    noBtn.addEventListener("click", moveNoButton);
+
+    // Modal + confetti
+    const modal = document.getElementById("modal");
+    const yesBtn = document.getElementById("yesBtn");
+    const closeBtn = document.getElementById("closeBtn");
+
+    yesBtn.addEventListener("click", () => {
+      modal.classList.add("show");
+      popConfetti();
+    });
+
+    closeBtn.addEventListener("click", () => modal.classList.remove("show"));
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) modal.classList.remove("show");
+    });
+
+    // Floating hearts creation
+    const heartsWrap = document.getElementById("hearts");
+    const heartCount = 26;
+    for (let i=0; i<heartCount; i++){
+      const h = document.createElement("div");
+      h.className = "heart";
+      const size = 10 + Math.random()*18;
+      h.style.width = h.style.height = `${size}px`;
+      h.style.left = `${Math.random()*100}vw`;
+      h.style.animationDuration = `${6 + Math.random()*8}s`;
+      h.style.animationDelay = `${Math.random()*6}s`;
+      h.style.opacity = (0.10 + Math.random()*0.18).toFixed(2);
+      heartsWrap.appendChild(h);
+    }
+
+    // Confetti (lightweight canvas)
+    const canvas = document.getElementById("confetti");
+    const ctx = canvas.getContext("2d");
+    let confetti = [];
+    let animId = null;
+
+    function resize(){
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resize);
+    resize();
+
+    function popConfetti(){
+      const count = 160;
+      confetti = [];
+      for(let i=0;i<count;i++){
+        confetti.push({
+          x: Math.random()*canvas.width,
+          y: -20 - Math.random()*canvas.height*0.2,
+          r: 3 + Math.random()*5,
+          vx: -2 + Math.random()*4,
+          vy: 2 + Math.random()*5,
+          rot: Math.random()*Math.PI,
+          vr: -0.15 + Math.random()*0.3,
+          life: 120 + Math.random()*80
+        });
+      }
+      if(animId) cancelAnimationFrame(animId);
+      draw();
+    }
+
+    function draw(){
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      confetti.forEach(p=>{
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.04;
+        p.rot += p.vr;
+        p.life -= 1;
+
+        ctx.save();
+        ctx.translate(p.x,p.y);
+        ctx.rotate(p.rot);
+
+        // random-ish pastel colors (no hardcoding palette)
+        const hue = (Math.random()*40 + 330) % 360;
+        ctx.fillStyle = `hsla(${hue}, 90%, 70%, 0.9)`;
+        ctx.fillRect(-p.r, -p.r, p.r*2.2, p.r*1.6);
+        ctx.restore();
+      });
+
+      confetti = confetti.filter(p=>p.life>0 && p.y < canvas.height+50);
+      if(confetti.length){
+        animId = requestAnimationFrame(draw);
+      } else {
+        ctx.clearRect(0,0,canvas.width,canvas.height);
+      }
+    }
+  </script>
+</body>
+</html>
